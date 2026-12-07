@@ -13,6 +13,12 @@ tagged trace on Celo.
 The vendor keeps custody the whole time. They do not hold crypto, do not see a card, and
 can revoke the agent's spending authority in one transaction.
 
+## Watch it
+
+[17-second screen recording of the live console](https://raizo07.github.io/kobara-agent/demo/walkthrough.mp4)
+— no narration, no cuts. Totals, the Textile FX rate and the onchain reads are computed by the page
+while it records.
+
 ## Onchain identity
 
 | | |
