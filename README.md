@@ -20,8 +20,11 @@ can revoke the agent's spending authority in one transaction.
 | Registration tx (tagged `celo_2117b3780a21`) | [0xceeb427f…3890](https://celoscan.io/tx/0xceeb427fef44853d15fd198529fe9bddf1b166e9704f845a72c8a93f76df3890) |
 | Registration file | [agent-card.json](https://raw.githubusercontent.com/raizo07/kobara-agent/main/agent-card.json) |
 | Attribution tag | `celo_2117b3780a21` |
+| Live console | [raizo07.github.io/kobara-agent](https://raizo07.github.io/kobara-agent/) — reads the rows above from chain on load |
 
 Verify the tag yourself: `npm run verify -- 0xceeb427f…3890` → `["celo_2117b3780a21"]`.
+The live console does the same check in the browser against `forno.celo.org`, so it fails loudly
+rather than showing a placeholder if the chain read breaks.
 
 ## The job, concretely
 
