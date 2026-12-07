@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kobara — agent console</title>
+<meta name="description" content="Live onchain identity for Kobara, a verified procurement agent for market vendors on Celo." />
+<meta property="og:title" content="Kobara — the market run, done by an agent you can audit" />
+<meta property="og:image" content="https://raw.githubusercontent.com/raizo07/kobara-agent/main/assets/social-preview.png" />
+<link rel="icon" href="https://raw.githubusercontent.com/raizo07/kobara-agent/main/assets/icon-512.png" />
+<style>
+  :root{
+    --green:#0E3025; --green-2:#061A14; --cream:#F6EFDE; --gold:#E8B23A;
+    --mute:#93A99C; --line:#1E4A3A; --ok:#5BD08A; --bad:#E2705C;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--green);color:var(--cream);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 24px 80px}
+  header{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  header img{width:64px;height:64px;border-radius:16px}
+  h1{font-size:34px;margin:0;letter-spacing:.5px}
+  .pitch{color:var(--gold);font-size:16px;margin:2px 0 0}
+  .live{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);
+    border:1px solid var(--line);padding:7px 12px;border-radius:99px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(91,208,138,.15)}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--mute);margin:44px 0 14px;font-weight:600}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{background:var(--green-2);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed rgba(147,169,156,.18);font-size:14px}
+  .row:last-child{border-bottom:0}
+  .k{color:var(--mute)}
+  .v{font-family:var(--mono);font-size:13px;text-align:right;word-break:break-all}
+  .v.ok{color:var(--ok)} .v.bad{color:var(--bad)}
+  .big{font-size:28px;font-weight:700;font-family:var(--mono)}
+  .tag{display:inline-block;background:rgba(232,178,58,.13);color:var(--gold);border:1px solid rgba(232,178,58,.35);
+    padding:5px 10px;border-radius:8px;font-family:var(--mono);font-size:13px}
+  ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+  ol.steps li{position:relative;padding:14px 0 14px 46px;border-bottom:1px solid rgba(147,169,156,.14);font-size:14px}
+  ol.steps li:last-child{border-bottom:0}
+  ol.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;left:0;top:12px;
+    color:var(--gold);font-family:var(--mono);font-weight:700}
+  ol.steps b{display:block;font-size:15px}
+  ol.steps span{color:var(--mute)}
+  .note{font-size:13px;color:var(--mute)}
+  .note b{color:var(--cream)}
+  a{color:var(--gold)}
+  button{background:transparent;border:1px solid var(--line);color:var(--cream);padding:9px 14px;border-radius:10px;
+    font-size:13px;cursor:pointer;font-family:inherit}
+  button:hover{border-color:var(--gold);color:var(--gold)}
+  footer{margin-top:52px;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+  .err{color:var(--bad);font-size:13px}
+  @media(max-width:560px){h1{font-size:26px}.live{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="https://raw.githubusercontent.com/raizo07/kobara-agent/main/assets/logo.png" alt="Kobara" />
+    <div>
+      <h1>KOBARA</h1>
+      <p class="pitch">The market run, done by an agent you can audit.</p>
+    </div>
+    <div class="live"><span class="dot"></span><span id="chain-label">Celo mainnet</span></div>
+  </header>
+
+  <h2>Agent identity — read live from chain</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="row"><span class="k">ERC-8004 agent</span><span class="big" id="agent-id">#10337</span></div>
+      <div class="row"><span class="k">Owner (from ownerOf)</span><span class="v" id="owner">reading…</span></div>
+      <div class="row"><span class="k">Matches registered wallet</span><span class="v" id="owner-check">…</span></div>
+      <div class="row"><span class="k">Attribution tag</span><span class="tag">celo_2117b3780a21</span></div>
+    </div>
+    <div class="card">
+      <div class="row"><span class="k">Registration tx</span><span class="v" id="tx-status">reading…</span></div>
+      <div class="row"><span class="k">Block</span><span class="v" id="tx-block">—</span></div>
+      <div class="row"><span class="k">Tag present in calldata</span><span class="v" id="tag-check">…</span></div>
+      <div class="row"><span class="k">Registry</span><span class="v">0x8004A169…a432</span></div>
+      <button id="refresh" style="margin-top:14px">Re-read from chain</button>
+      <div class="err" id="err" hidden></div>
+    </div>
+  </div>
+
+  <h2>How a job runs</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><b>Vendor grants a session key</b><span>spend cap · contract allowlist · expiry · revocable in one transaction</span></li>
+      <li><b>Agent quotes suppliers</b><span>each quote is a paid x402 call in USDt</span></li>
+      <li><b>Wholesale tier unlocks</b><span>served only to agents whose owner holds a fresh Self proof-of-human</span></li>
+      <li><b>USDt → cNGN → supplier paid</b><span>Textile FX conversion; card-only suppliers through Agent Vault</span></li>
+      <li><b>Vendor confirms delivery</b><span>their own wallet posts feedback, building portable ERC-8004 reputation</span></li>
+    </ol>
+  </div>
+
+  <h2>Status — written to be checked, not believed</h2>
+  <div class="card note">
+    <p><b>Live now:</b> the ERC-8004 identity above (read from Celo mainnet in this page), the tagged registration
+    transaction, and the agent wallet. <b>Next:</b> the Textile FX conversion leg, the Self-gated supplier
+    endpoint, and the Altana session key.</p>
+    <p>This console is deliberately not a mock-up: every number on it is fetched from the chain at load time.
+    If an RPC call fails, the field says so instead of showing a plausible placeholder.</p>
+  </div>
+
+  <footer>
+    <a href="https://github.com/raizo07/kobara-agent">github.com/raizo07/kobara-agent</a>
+    <a href="https://celoscan.io/tx/0xceeb427fef44853d15fd198529fe9bddf1b166e9704f845a72c8a93f76df3890">registration tx on Celoscan</a>
+    <a href="https://8004scan.io">8004scan</a>
+  </footer>
+</div>
+
+<script>
+const RPC = "https://forno.celo.org";
+const IDENTITY = "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432";
+const AGENT_ID = 10337n;
+const EXPECTED_OWNER = "0x65C59887eb38Bbf77618bA889A4415015e3e872B";
+const TX = "0xceeb427fef44853d15fd198529fe9bddf1b166e9704f845a72c8a93f76df3890";
+const TAG = "celo_2117b3780a21";
+
+const $ = (id) => document.getElementById(id);
+const set = (id, text, cls) => { const el = $(id); el.textContent = text; if (cls) el.className = "v " + cls; };
+
+async function rpc(method, params) {
+  const res = await fetch(RPC, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+  });
+  const json = await res.json();
+  if (json.error) throw new Error(json.error.message || "rpc error");
+  return json.result;
+}
+
+function toHex(s) { return "0x" + Array.from(new TextEncoder().encode(s)).map(b => b.toString(16).padStart(2, "0")).join(""); }
+
+async function read() {
+  $("err").hidden = true;
+  const chainId = await rpc("eth_chainId", []);
+  $("chain-label").textContent = chainId === "0xa4ec" ? "Celo mainnet · live" : "chain " + chainId;
+
+  // ownerOf(uint256) -> 0x6352211e
+  const data = "0x6352211e" + AGENT_ID.toString(16).padStart(64, "0");
+  const ownerRaw = await rpc("eth_call", [{ to: IDENTITY, data }, "latest"]);
+  const owner = "0x" + ownerRaw.slice(-40);
+  $("owner").textContent = owner;
+  const match = owner.toLowerCase() === EXPECTED_OWNER.toLowerCase();
+  set("owner-check", match ? "yes" : "no", match ? "ok" : "bad");
+
+  const tx = await rpc("eth_getTransactionByHash", [TX]);
+  const rc = await rpc("eth_getTransactionReceipt", [TX]);
+  set("tx-status", rc && rc.status === "0x1" ? "confirmed" : "not confirmed", rc && rc.status === "0x1" ? "ok" : "bad");
+  $("tx-block").textContent = tx && tx.blockNumber ? parseInt(tx.blockNumber, 16) : "—";
+
+  const hasTag = !!(tx && tx.input && tx.input.toLowerCase().includes(toHex(TAG).slice(2)));
+  set("tag-check", hasTag ? "yes — decodes to " + TAG : "not found", hasTag ? "ok" : "bad");
+}
+
+$("refresh").addEventListener("click", () => read().catch(err => {
+  $("err").hidden = false;
+  $("err").textContent = "RPC read failed: " + err.message;
+}));
+
+read().catch(err => {
+  $("err").hidden = false;
+  $("err").textContent = "RPC read failed: " + err.message;
+  set("owner", "unavailable", "bad");
+  set("tx-status", "unavailable", "bad");
+});
+</script>
+</body>
+</html>
