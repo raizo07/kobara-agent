@@ -369,7 +369,7 @@ async function loadRate() {
     if (!r.ok) throw new Error("HTTP " + r.status);
     RATE = await r.json();
     const el = $("#rate-at");
-    el.textContent = new Date(RATE.fetchedAt).toLocaleString() + " UTC";
+    el.textContent = new Date(RATE.fetchedAt).toLocaleString("en-GB", { timeZone: "UTC" }) + " UTC";
     el.className = "v";
     paintRate();
   } catch (e) {
