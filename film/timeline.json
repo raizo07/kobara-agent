@@ -1,0 +1,1614 @@
+{
+ "bpm": 96,
+ "beat": 0.625,
+ "bar": 2.5,
+ "bars": 48,
+ "duration": 120.0,
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "title",
+   "t0": 0.0,
+   "t1": 7.5,
+   "kind": "title",
+   "cues": {
+    "chapter": 0.0,
+    "promote": 0.78125,
+    "line0": 2.5,
+    "line1": 3.125,
+    "mascot": 5.0
+   },
+   "props": {
+    "chapter": "KOBARA",
+    "heading": "KOBARA",
+    "sub": "The market run, done by an agent you can audit.",
+    "meta": "Celo mainnet  \u00b7  ERC-8004 agent #10337"
+   }
+  },
+  {
+   "id": "problem",
+   "t0": 7.5,
+   "t1": 17.5,
+   "kind": "problem",
+   "cues": {
+    "heading": 7.5,
+    "line0": 12.5,
+    "rows": [
+     10.0,
+     10.3125,
+     10.625,
+     10.9375
+    ],
+    "redactOut": 15.9
+   },
+   "props": {
+    "heading": "The shelf is the working capital.",
+    "lines": [
+     "\u20a6162,900 of stock, and no receipt for any of it."
+    ],
+    "rows": [
+     {
+      "k": "Indomie, 5 cartons",
+      "v": "\u20a692,500"
+     },
+     {
+      "k": "Eggs, 2 crates",
+      "v": "\u20a68,400"
+     },
+     {
+      "k": "Rice, 50 kg",
+      "v": "\u20a662,000"
+     },
+     {
+      "k": "Total",
+      "v": "\u20a6162,900"
+     }
+    ],
+    "redactAt": [
+     10.0,
+     10.3125,
+     10.625,
+     10.9375
+    ]
+   }
+  },
+  {
+   "id": "terminal",
+   "t0": 17.5,
+   "t1": 27.5,
+   "kind": "terminal",
+   "cues": {
+    "heading": 17.5,
+    "window": 19.85,
+    "typeStart": 20.0,
+    "outs": [
+     23.75,
+     25.0,
+     26.25
+    ]
+   },
+   "props": {
+    "heading": "It starts with a quote.",
+    "cmd": "node scripts/quote.mjs --pair USDt/cNGN",
+    "typeTimes": [
+     20.0,
+     20.052083,
+     20.104167,
+     20.15625,
+     20.208333,
+     20.260417,
+     20.3125,
+     20.364583,
+     20.416667,
+     20.46875,
+     20.520833,
+     20.572917,
+     20.625,
+     20.677083,
+     20.729167,
+     20.78125,
+     20.833333,
+     20.885417,
+     20.9375,
+     20.989583,
+     21.041667,
+     21.09375,
+     21.145833,
+     21.197917,
+     21.25,
+     21.302083,
+     21.354167,
+     21.40625,
+     21.458333,
+     21.510417,
+     21.5625,
+     21.614583,
+     21.666667,
+     21.71875,
+     21.770833,
+     21.822917,
+     21.875,
+     21.927083,
+     21.979167
+    ],
+    "out": [
+     {
+      "text": "quote  \u2192  1 USDt = 1,469.76 cNGN",
+      "t": 23.75
+     },
+     {
+      "text": "job    \u2192  \u20a6162,900 = $110.83 USDt",
+      "t": 25.0
+     },
+     {
+      "text": "rail   \u2192  Textile FX \u00b7 eip155:42220",
+      "t": 26.25
+     }
+    ],
+    "window": {
+     "x": 800,
+     "y": 210,
+     "w": 1040,
+     "h": 620
+    }
+   }
+  },
+  {
+   "id": "sheet",
+   "t0": 27.5,
+   "t1": 40.0,
+   "kind": "sheet",
+   "cues": {
+    "heading": 27.5,
+    "sheet": 29.85,
+    "push": 32.5,
+    "stamp": 35.0,
+    "out": 39.0
+   },
+   "props": {
+    "heading": "Then it shows its work.",
+    "image": "assets/identity.png",
+    "box": {
+     "x": 120,
+     "y": 250,
+     "w": 760
+    },
+    "stamp": {
+     "text": "VERIFIED",
+     "ok": true,
+     "t": 35.0
+    },
+    "lines": [
+     "ownerOf(10337) \u00b7 reads live from chain"
+    ]
+   }
+  },
+  {
+   "id": "gate",
+   "t0": 40.0,
+   "t1": 50.0,
+   "kind": "gate",
+   "cues": {
+    "heading": 40.0,
+    "key1": 42.5,
+    "jiggle": 45.0,
+    "stampRefuse": 46.25,
+    "key2": 47.5,
+    "stampVerify": 48.75,
+    "line": 49.375
+   },
+   "props": {
+    "heading": "Who gets wholesale prices.",
+    "refusal": {
+     "key": 42.5,
+     "jiggle": 45.0,
+     "stamp": 46.25,
+     "text": "NOT VERIFIED"
+    },
+    "verify": {
+     "key": 47.5,
+     "stamp": 48.75,
+     "text": "VERIFIED"
+    },
+    "lines": [
+     "hasHumanProof  \u2227  isProofFresh"
+    ]
+   }
+  },
+  {
+   "id": "receipt",
+   "t0": 50.0,
+   "t1": 62.5,
+   "kind": "receipt",
+   "cues": {
+    "heading": 50.0,
+    "feed": [
+     52.5,
+     53.125,
+     53.75,
+     54.375,
+     55.0,
+     55.625
+    ],
+    "tear": 57.5
+   },
+   "props": {
+    "heading": "The job, printed.",
+    "lines": [
+     "KOBARA \u2014 JOB 001",
+     "agent      #10337",
+     "items      3",
+     "total      \u20a6162,900",
+     "fx         1,469.76 / USDt",
+     "pay        $110.83 USDt"
+    ],
+    "feed": [
+     52.5,
+     53.125,
+     53.75,
+     54.375,
+     55.0,
+     55.625
+    ],
+    "tear": 57.5
+   }
+  },
+  {
+   "id": "slips",
+   "t0": 62.5,
+   "t1": 72.5,
+   "kind": "slips",
+   "cues": {
+    "heading": 62.5,
+    "slips": [
+     65.0,
+     65.3125,
+     65.625
+    ]
+   },
+   "props": {
+    "heading": "What the vendor signs.",
+    "slips": [
+     {
+      "text": "cap \u20a6250,000 / day",
+      "t": 65.0
+     },
+     {
+      "text": "allowlist \u00b7 3 contracts",
+      "t": 65.3125
+     },
+     {
+      "text": "expiry \u00b7 24 hours",
+      "t": 65.625
+     }
+    ]
+   }
+  },
+  {
+   "id": "lifting",
+   "t0": 72.5,
+   "t1": 80.0,
+   "kind": "lifting",
+   "cues": {
+    "heading": 72.5,
+    "rows": [
+     75.0,
+     75.3125,
+     75.625,
+     75.9375
+    ]
+   },
+   "props": {
+    "heading": "Every transaction, tagged.",
+    "rows": [
+     {
+      "text": "celo_2117b3780a21",
+      "t": 75.0
+     },
+     {
+      "text": "0xceeb\u20263890  \u00b7  register",
+      "t": 75.3125
+     },
+     {
+      "text": "erc-8004  \u00b7  identity",
+      "t": 75.625
+     },
+     {
+      "text": "42220  \u00b7  mainnet",
+      "t": 75.9375
+     }
+    ]
+   }
+  },
+  {
+   "id": "phone",
+   "t0": 80.0,
+   "t1": 90.0,
+   "kind": "phone",
+   "cues": {
+    "heading": 80.0,
+    "phone": 82.38,
+    "scan": 85.0,
+    "tick": 86.25,
+    "hand": 87.5
+   },
+   "props": {
+    "heading": "From their phone.",
+    "url": "raizo07.github.io/kobara-agent",
+    "phone": 82.38,
+    "scan": 85.0,
+    "tick": 86.25,
+    "hand": 87.5
+   }
+  },
+  {
+   "id": "assets",
+   "t0": 90.0,
+   "t1": 100.0,
+   "kind": "assets",
+   "cues": {
+    "heading": 90.0,
+    "tiles": [
+     92.5,
+     92.65625,
+     92.8125,
+     92.96875
+    ],
+    "count": [
+     95.0,
+     98.75
+    ]
+   },
+   "props": {
+    "heading": "Local money, settled onchain.",
+    "tiles": [
+     {
+      "text": "USDt",
+      "t": 92.5
+     },
+     {
+      "text": "cNGN",
+      "t": 92.65625
+     },
+     {
+      "text": "USDC",
+      "t": 92.8125
+     },
+     {
+      "text": "USA\u20ae",
+      "t": 92.96875
+     }
+    ],
+    "line": "10 stablecoins settle over the same facilitator",
+    "count": {
+     "from": 0,
+     "to": 10,
+     "start": 95.0,
+     "end": 98.75
+    }
+   }
+  },
+  {
+   "id": "reveal",
+   "t0": 100.0,
+   "t1": 110.0,
+   "kind": "reveal",
+   "cues": {
+    "bars": 100.0,
+    "rise": 98.75,
+    "reveal": 102.5
+   },
+   "props": {
+    "word": "KOBARA",
+    "barT": 100.0,
+    "revealT": 102.5
+   }
+  },
+  {
+   "id": "end",
+   "t0": 110.0,
+   "t1": 120.0,
+   "kind": "end",
+   "cues": {
+    "heading": 110.0,
+    "lines": [
+     112.5,
+     113.75,
+     115.0
+    ]
+   },
+   "props": {
+    "heading": "Kobara",
+    "lines": [
+     {
+      "text": "github.com/raizo07/kobara-agent",
+      "t": 112.5
+     },
+     {
+      "text": "raizo07.github.io/kobara-agent",
+      "t": 113.75
+     },
+     {
+      "text": "agent #10337  \u00b7  celo_2117b3780a21",
+      "t": 115.0
+     }
+    ]
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "kick",
+   "t": 0.0,
+   "level": 0.6
+  },
+  {
+   "kind": "stamp",
+   "t": 0.0,
+   "scale": 1.3,
+   "pitch": 0.8,
+   "gain": 0.5
+  },
+  {
+   "kind": "slam",
+   "t": 2.5,
+   "w": 0.5,
+   "gain": 0.22,
+   "pan": 0.0
+  },
+  {
+   "kind": "typekey",
+   "t": 2.5,
+   "level": 0.8,
+   "gain": 0.1
+  },
+  {
+   "kind": "slam",
+   "t": 3.125,
+   "w": 0.45,
+   "gain": 0.18,
+   "pan": 0.0
+  },
+  {
+   "kind": "typekey",
+   "t": 3.125,
+   "level": 0.7,
+   "gain": 0.09
+  },
+  {
+   "kind": "sweep",
+   "t": 4.9,
+   "dur": 0.4,
+   "lo": 200,
+   "hi": 1400,
+   "up": true,
+   "gain": 0.2,
+   "pan": 0.2
+  },
+  {
+   "kind": "bloop",
+   "t": 5.0,
+   "f0": 420,
+   "f1": 760,
+   "dur": 0.09,
+   "gain": 0.12,
+   "pan": 0.3
+  },
+  {
+   "kind": "sweep",
+   "t": 7.2,
+   "dur": 0.55,
+   "lo": 380,
+   "hi": 3400,
+   "up": true,
+   "gain": 0.24
+  },
+  {
+   "kind": "slam",
+   "t": 7.5,
+   "w": 0.55,
+   "gain": 0.24,
+   "pan": 0.0
+  },
+  {
+   "kind": "slam",
+   "t": 10.0,
+   "w": 0.6,
+   "gain": 0.3,
+   "pan": -0.3
+  },
+  {
+   "kind": "slam",
+   "t": 10.3125,
+   "w": 0.6,
+   "gain": 0.3,
+   "pan": -0.21999999999999997
+  },
+  {
+   "kind": "slam",
+   "t": 10.625,
+   "w": 0.6,
+   "gain": 0.3,
+   "pan": -0.13999999999999999
+  },
+  {
+   "kind": "slam",
+   "t": 10.9375,
+   "w": 0.6,
+   "gain": 0.3,
+   "pan": -0.06
+  },
+  {
+   "kind": "slam",
+   "t": 12.5,
+   "w": 0.5,
+   "gain": 0.2,
+   "pan": 0.0
+  },
+  {
+   "kind": "slam",
+   "t": 15.0,
+   "w": 0.5,
+   "gain": 0.2,
+   "pan": 0.0
+  },
+  {
+   "kind": "sweep",
+   "t": 17.2,
+   "dur": 0.55,
+   "lo": 380,
+   "hi": 3400,
+   "up": true,
+   "gain": 0.24
+  },
+  {
+   "kind": "slam",
+   "t": 17.5,
+   "w": 0.55,
+   "gain": 0.22,
+   "pan": 0.0
+  },
+  {
+   "kind": "sweep",
+   "t": 19.88,
+   "dur": 0.32,
+   "lo": 400,
+   "hi": 2600,
+   "up": true,
+   "gain": 0.2,
+   "pan": 0.25
+  },
+  {
+   "kind": "typekey",
+   "t": 20.0,
+   "level": 0.75,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.052083,
+   "level": 0.8425,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.104167,
+   "level": 0.935,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.15625,
+   "level": 0.7775,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.208333,
+   "level": 0.87,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.260417,
+   "level": 0.9625,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.3125,
+   "level": 0.805,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.364583,
+   "level": 0.8975,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.416667,
+   "level": 0.99,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.46875,
+   "level": 0.8325,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.520833,
+   "level": 0.925,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.572917,
+   "level": 0.7675,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.625,
+   "level": 0.86,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.677083,
+   "level": 0.9525,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.729167,
+   "level": 0.795,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.78125,
+   "level": 0.8875,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.833333,
+   "level": 0.98,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.885417,
+   "level": 0.8225,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.9375,
+   "level": 0.915,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 20.989583,
+   "level": 0.7575,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.041667,
+   "level": 0.85,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.09375,
+   "level": 0.9425,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.145833,
+   "level": 0.785,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.197917,
+   "level": 0.8775,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.25,
+   "level": 0.97,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.302083,
+   "level": 0.8125,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.354167,
+   "level": 0.905,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.40625,
+   "level": 0.9975,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.458333,
+   "level": 0.84,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.510417,
+   "level": 0.9325,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.5625,
+   "level": 0.775,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.614583,
+   "level": 0.8674999999999999,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.666667,
+   "level": 0.96,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.71875,
+   "level": 0.8025,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.770833,
+   "level": 0.895,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.822917,
+   "level": 0.9875,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.875,
+   "level": 0.83,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.927083,
+   "level": 0.9225,
+   "gain": 0.1
+  },
+  {
+   "kind": "typekey",
+   "t": 21.979167,
+   "level": 0.765,
+   "gain": 0.1
+  },
+  {
+   "kind": "bloop",
+   "t": 23.75,
+   "f0": 1500,
+   "f1": 1200,
+   "dur": 0.03,
+   "gain": 0.1,
+   "pan": 0.2
+  },
+  {
+   "kind": "typekey",
+   "t": 23.75,
+   "level": 0.5,
+   "gain": 0.06
+  },
+  {
+   "kind": "bloop",
+   "t": 25.0,
+   "f0": 1500,
+   "f1": 1200,
+   "dur": 0.03,
+   "gain": 0.1,
+   "pan": 0.2
+  },
+  {
+   "kind": "typekey",
+   "t": 25.0,
+   "level": 0.5,
+   "gain": 0.06
+  },
+  {
+   "kind": "bloop",
+   "t": 26.25,
+   "f0": 1500,
+   "f1": 1200,
+   "dur": 0.03,
+   "gain": 0.1,
+   "pan": 0.2
+  },
+  {
+   "kind": "typekey",
+   "t": 26.25,
+   "level": 0.5,
+   "gain": 0.06
+  },
+  {
+   "kind": "sweep",
+   "t": 27.2,
+   "dur": 0.55,
+   "lo": 380,
+   "hi": 3400,
+   "up": true,
+   "gain": 0.24
+  },
+  {
+   "kind": "slam",
+   "t": 27.5,
+   "w": 0.55,
+   "gain": 0.22,
+   "pan": 0.0
+  },
+  {
+   "kind": "sweep",
+   "t": 29.95,
+   "dur": 0.25,
+   "lo": 3000,
+   "hi": 500,
+   "up": false,
+   "gain": 0.16,
+   "pan": 0.25
+  },
+  {
+   "kind": "sweep",
+   "t": 32.35,
+   "dur": 0.3,
+   "lo": 300,
+   "hi": 1800,
+   "up": true,
+   "gain": 0.1
+  },
+  {
+   "kind": "stamp",
+   "t": 35.0,
+   "scale": 1.6,
+   "pitch": 1.0,
+   "gain": 0.55
+  },
+  {
+   "kind": "kick",
+   "t": 35.0,
+   "level": 0.45
+  },
+  {
+   "kind": "slam",
+   "t": 37.5,
+   "w": 0.5,
+   "gain": 0.2,
+   "pan": 0.0
+  },
+  {
+   "kind": "sweep",
+   "t": 39.7,
+   "dur": 0.55,
+   "lo": 380,
+   "hi": 3400,
+   "up": true,
+   "gain": 0.24
+  },
+  {
+   "kind": "slam",
+   "t": 40.0,
+   "w": 0.55,
+   "gain": 0.22,
+   "pan": 0.0
+  },
+  {
+   "kind": "sweep",
+   "t": 42.4,
+   "dur": 0.3,
+   "lo": 600,
+   "hi": 2000,
+   "up": true,
+   "gain": 0.18
+  },
+  {
+   "kind": "bell",
+   "t": 42.65,
+   "midi": 57,
+   "ratio": 4.1,
+   "index": 0.7,
+   "decay": 0.5,
+   "gain": 0.16
+  },
+  {
+   "kind": "stamp",
+   "t": 45.0,
+   "scale": 0.7,
+   "pitch": 0.6,
+   "gain": 0.3
+  },
+  {
+   "kind": "stamp",
+   "t": 45.039062,
+   "scale": 0.7,
+   "pitch": 0.6,
+   "gain": 0.3
+  },
+  {
+   "kind": "stamp",
+   "t": 46.25,
+   "scale": 1.6,
+   "pitch": 0.85,
+   "gain": 0.55
+  },
+  {
+   "kind": "kick",
+   "t": 46.25,
+   "level": 0.45
+  },
+  {
+   "kind": "sweep",
+   "t": 47.4,
+   "dur": 0.3,
+   "lo": 600,
+   "hi": 2000,
+   "up": true,
+   "gain": 0.18
+  },
+  {
+   "kind": "stamp",
+   "t": 48.75,
+   "scale": 1.6,
+   "pitch": 1.0,
+   "gain": 0.55
+  },
+  {
+   "kind": "kick",
+   "t": 48.75,
+   "level": 0.5
+  },
+  {
+   "kind": "slam",
+   "t": 49.375,
+   "w": 0.4,
+   "gain": 0.16,
+   "pan": 0.0
+  },
+  {
+   "kind": "sweep",
+   "t": 49.7,
+   "dur": 0.55,
+   "lo": 380,
+   "hi": 3400,
+   "up": true,
+   "gain": 0.24
+  },
+  {
+   "kind": "slam",
+   "t": 50.0,
+   "w": 0.55,
+   "gain": 0.22,
+   "pan": 0.0
+  },
+  {
+   "kind": "printer",
+   "t": 52.38,
+   "len": 0.22,
+   "gain": 0.14
+  },
+  {
+   "kind": "printer",
+   "t": 53.005,
+   "len": 0.12,
+   "gain": 0.14
+  },
+  {
+   "kind": "printer",
+   "t": 53.63,
+   "len": 0.22,
+   "gain": 0.14
+  },
+  {
+   "kind": "printer",
+   "t": 54.255,
+   "len": 0.12,
+   "gain": 0.14
+  },
+  {
+   "kind": "printer",
+   "t": 54.88,
+   "len": 0.22,
+   "gain": 0.14
+  },
+  {
+   "kind": "printer",
+   "t": 55.505,
+   "len": 0.12,
+   "gain": 0.14
+  },
+  {
+   "kind": "tear",
+   "t": 57.5,
+   "gain": 0.16
+  },
+  {
+   "kind": "sweep",
+   "t": 62.2,
+   "dur": 0.55,
+   "lo": 380,
+   "hi": 3400,
+   "up": true,
+   "gain": 0.24
+  },
+  {
+   "kind": "slam",
+   "t": 62.5,
+   "w": 0.55,
+   "gain": 0.22,
+   "pan": 0.0
+  },
+  {
+   "kind": "bell",
+   "t": 65.0,
+   "midi": 76,
+   "ratio": 2,
+   "index": 0.4,
+   "decay": 0.18,
+   "gain": 0.12,
+   "pan": -0.2
+  },
+  {
+   "kind": "click",
+   "t": 65.0,
+   "lo": 2000,
+   "hi": 5000,
+   "decay": 0.04,
+   "gain": 0.1
+  },
+  {
+   "kind": "bell",
+   "t": 65.3125,
+   "midi": 77,
+   "ratio": 2,
+   "index": 0.4,
+   "decay": 0.18,
+   "gain": 0.12,
+   "pan": 0.0
+  },
+  {
+   "kind": "click",
+   "t": 65.3125,
+   "lo": 2000,
+   "hi": 5000,
+   "decay": 0.04,
+   "gain": 0.1
+  },
+  {
+   "kind": "bell",
+   "t": 65.625,
+   "midi": 78,
+   "ratio": 2,
+   "index": 0.4,
+   "decay": 0.18,
+   "gain": 0.12,
+   "pan": 0.2
+  },
+  {
+   "kind": "click",
+   "t": 65.625,
+   "lo": 2000,
+   "hi": 5000,
+   "decay": 0.04,
+   "gain": 0.1
+  },
+  {
+   "kind": "sweep",
+   "t": 72.2,
+   "dur": 0.55,
+   "lo": 380,
+   "hi": 3400,
+   "up": true,
+   "gain": 0.24
+  },
+  {
+   "kind": "slam",
+   "t": 72.5,
+   "w": 0.55,
+   "gain": 0.22,
+   "pan": 0.0
+  },
+  {
+   "kind": "sweep",
+   "t": 74.88,
+   "dur": 0.18,
+   "lo": 900,
+   "hi": 4200,
+   "up": true,
+   "gain": 0.12,
+   "pan": 0.15
+  },
+  {
+   "kind": "sweep",
+   "t": 75.1925,
+   "dur": 0.18,
+   "lo": 900,
+   "hi": 4200,
+   "up": true,
+   "gain": 0.12,
+   "pan": 0.15
+  },
+  {
+   "kind": "sweep",
+   "t": 75.505,
+   "dur": 0.18,
+   "lo": 900,
+   "hi": 4200,
+   "up": true,
+   "gain": 0.12,
+   "pan": 0.15
+  },
+  {
+   "kind": "sweep",
+   "t": 75.8175,
+   "dur": 0.18,
+   "lo": 900,
+   "hi": 4200,
+   "up": true,
+   "gain": 0.12,
+   "pan": 0.15
+  },
+  {
+   "kind": "sweep",
+   "t": 79.7,
+   "dur": 0.55,
+   "lo": 380,
+   "hi": 3400,
+   "up": true,
+   "gain": 0.24
+  },
+  {
+   "kind": "slam",
+   "t": 80.0,
+   "w": 0.55,
+   "gain": 0.22,
+   "pan": 0.0
+  },
+  {
+   "kind": "sweep",
+   "t": 82.26,
+   "dur": 0.32,
+   "lo": 400,
+   "hi": 2600,
+   "up": true,
+   "gain": 0.18
+  },
+  {
+   "kind": "sweep",
+   "t": 85.0,
+   "dur": 0.45,
+   "lo": 1200,
+   "hi": 5200,
+   "up": true,
+   "gain": 0.18
+  },
+  {
+   "kind": "bell",
+   "t": 86.25,
+   "midi": 81,
+   "ratio": 2,
+   "index": 0.6,
+   "decay": 0.4,
+   "gain": 0.16
+  },
+  {
+   "kind": "bell",
+   "t": 86.328125,
+   "midi": 86,
+   "ratio": 2,
+   "index": 0.6,
+   "decay": 0.45,
+   "gain": 0.14
+  },
+  {
+   "kind": "bloop",
+   "t": 87.5,
+   "f0": 900,
+   "f1": 1400,
+   "dur": 0.05,
+   "gain": 0.12
+  },
+  {
+   "kind": "sweep",
+   "t": 89.7,
+   "dur": 0.55,
+   "lo": 380,
+   "hi": 3400,
+   "up": true,
+   "gain": 0.24
+  },
+  {
+   "kind": "slam",
+   "t": 90.0,
+   "w": 0.55,
+   "gain": 0.22,
+   "pan": 0.0
+  },
+  {
+   "kind": "bell",
+   "t": 92.5,
+   "midi": 74,
+   "ratio": 2,
+   "index": 0.7,
+   "decay": 0.35,
+   "gain": 0.14,
+   "pan": -0.5
+  },
+  {
+   "kind": "bell",
+   "t": 92.65625,
+   "midi": 76,
+   "ratio": 2,
+   "index": 0.7,
+   "decay": 0.35,
+   "gain": 0.14,
+   "pan": -0.16999999999999998
+  },
+  {
+   "kind": "bell",
+   "t": 92.8125,
+   "midi": 78,
+   "ratio": 2,
+   "index": 0.7,
+   "decay": 0.35,
+   "gain": 0.14,
+   "pan": 0.16000000000000003
+  },
+  {
+   "kind": "bell",
+   "t": 92.96875,
+   "midi": 81,
+   "ratio": 2,
+   "index": 0.7,
+   "decay": 0.35,
+   "gain": 0.14,
+   "pan": 0.49
+  },
+  {
+   "kind": "tick",
+   "t": 95.0,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": -0.2
+  },
+  {
+   "kind": "tick",
+   "t": 95.246287,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": -0.1851851851851852
+  },
+  {
+   "kind": "tick",
+   "t": 95.48511,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": -0.1703703703703704
+  },
+  {
+   "kind": "tick",
+   "t": 95.716411,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": -0.15555555555555556
+  },
+  {
+   "kind": "tick",
+   "t": 95.940128,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": -0.14074074074074075
+  },
+  {
+   "kind": "tick",
+   "t": 96.156195,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": -0.12592592592592594
+  },
+  {
+   "kind": "tick",
+   "t": 96.364545,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": -0.11111111111111112
+  },
+  {
+   "kind": "tick",
+   "t": 96.565105,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": -0.09629629629629631
+  },
+  {
+   "kind": "tick",
+   "t": 96.7578,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": -0.08148148148148149
+  },
+  {
+   "kind": "tick",
+   "t": 96.942547,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": -0.06666666666666668
+  },
+  {
+   "kind": "tick",
+   "t": 97.119261,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": -0.05185185185185187
+  },
+  {
+   "kind": "tick",
+   "t": 97.287848,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": -0.037037037037037035
+  },
+  {
+   "kind": "tick",
+   "t": 97.448211,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": -0.022222222222222227
+  },
+  {
+   "kind": "tick",
+   "t": 97.600241,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": -0.007407407407407418
+  },
+  {
+   "kind": "tick",
+   "t": 97.743823,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": 0.00740740740740739
+  },
+  {
+   "kind": "tick",
+   "t": 97.87883,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": 0.022222222222222227
+  },
+  {
+   "kind": "tick",
+   "t": 98.005125,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": 0.037037037037037035
+  },
+  {
+   "kind": "tick",
+   "t": 98.122554,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": 0.05185185185185187
+  },
+  {
+   "kind": "tick",
+   "t": 98.230945,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": 0.06666666666666665
+  },
+  {
+   "kind": "tick",
+   "t": 98.330107,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": 0.08148148148148149
+  },
+  {
+   "kind": "tick",
+   "t": 98.419818,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": 0.09629629629629627
+  },
+  {
+   "kind": "tick",
+   "t": 98.499822,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": 0.1111111111111111
+  },
+  {
+   "kind": "tick",
+   "t": 98.569813,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": 0.12592592592592594
+  },
+  {
+   "kind": "tick",
+   "t": 98.629417,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": 0.14074074074074078
+  },
+  {
+   "kind": "tick",
+   "t": 98.678155,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": 0.15555555555555556
+  },
+  {
+   "kind": "tick",
+   "t": 98.715372,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": 0.1703703703703704
+  },
+  {
+   "kind": "tick",
+   "t": 98.740056,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": 0.18518518518518517
+  },
+  {
+   "kind": "tick",
+   "t": 98.75,
+   "level": 0.6,
+   "gain": 0.07,
+   "pan": 0.2
+  },
+  {
+   "kind": "riser",
+   "t": 98.75,
+   "dur": 1.25,
+   "gain": 0.3
+  },
+  {
+   "kind": "sweep",
+   "t": 99.7,
+   "dur": 0.55,
+   "lo": 380,
+   "hi": 3400,
+   "up": true,
+   "gain": 0.24
+  },
+  {
+   "kind": "slam",
+   "t": 100.0,
+   "w": 0.4,
+   "gain": 0.2
+  },
+  {
+   "kind": "slam",
+   "t": 100.039062,
+   "w": 0.4,
+   "gain": 0.2
+  },
+  {
+   "kind": "slam",
+   "t": 100.078125,
+   "w": 0.4,
+   "gain": 0.2
+  },
+  {
+   "kind": "kick",
+   "t": 102.5,
+   "level": 0.5
+  },
+  {
+   "kind": "chord",
+   "t": 102.5,
+   "midis": [
+    62,
+    66,
+    69,
+    73,
+    78
+   ],
+   "ratio": 1,
+   "index": 0.8,
+   "decay": 1.0,
+   "gain": 0.3
+  },
+  {
+   "kind": "sweep",
+   "t": 109.7,
+   "dur": 0.55,
+   "lo": 380,
+   "hi": 3400,
+   "up": true,
+   "gain": 0.24
+  },
+  {
+   "kind": "slam",
+   "t": 110.0,
+   "w": 0.6,
+   "gain": 0.24,
+   "pan": 0.0
+  },
+  {
+   "kind": "slam",
+   "t": 112.5,
+   "w": 0.45,
+   "gain": 0.18,
+   "pan": 0.0
+  },
+  {
+   "kind": "typekey",
+   "t": 112.5,
+   "level": 0.6,
+   "gain": 0.06
+  },
+  {
+   "kind": "slam",
+   "t": 113.75,
+   "w": 0.45,
+   "gain": 0.18,
+   "pan": 0.0
+  },
+  {
+   "kind": "typekey",
+   "t": 113.75,
+   "level": 0.6,
+   "gain": 0.06
+  },
+  {
+   "kind": "slam",
+   "t": 115.0,
+   "w": 0.45,
+   "gain": 0.18,
+   "pan": 0.0
+  },
+  {
+   "kind": "typekey",
+   "t": 115.0,
+   "level": 0.6,
+   "gain": 0.06
+  },
+  {
+   "kind": "bloop",
+   "t": 117.5,
+   "f0": 700,
+   "f1": 1100,
+   "dur": 0.07,
+   "gain": 0.1
+  }
+ ]
+}

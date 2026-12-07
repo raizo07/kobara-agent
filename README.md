@@ -15,9 +15,15 @@ can revoke the agent's spending authority in one transaction.
 
 ## Watch it
 
-[17-second screen recording of the live console](https://raizo07.github.io/kobara-agent/demo/walkthrough.mp4)
-— no narration, no cuts. Totals, the Textile FX rate and the onchain reads are computed by the page
-while it records.
+**[Kobara — the film](https://raizo07.github.io/kobara-agent/demo/kobara.mp4)** · 120 s · 1920×1080 · 30 fps.
+
+One timeline drives picture and sound: 48 bars at 96 BPM, 12 scenes on bar lines, 163 events on the
+grid, so every hit in the picture is a hit in the score. The picture is `seek(t)`, a pure function of
+time; the score is synthesised from the same events with numpy, and the master is normalised to
+−14 LUFS. Sources in [`film/`](film/README.md).
+
+There is also a [17-second raw screen recording](https://raizo07.github.io/kobara-agent/demo/walkthrough.mp4)
+of the console, with no narration and no cuts.
 
 ## Onchain identity
 

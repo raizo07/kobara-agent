@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Kobara — film</title>
+<style>
+  @font-face{font-family:Archivo;src:url("fonts/Archivo%5Bwdth,wght%5D.ttf")format("truetype");font-weight:100 900;font-stretch:62% 125%;}
+  @font-face{font-family:"IBM Plex Mono";src:url("fonts/IBMPlexMono-Regular.ttf")format("truetype");font-weight:400;}
+  @font-face{font-family:"IBM Plex Mono";src:url("fonts/IBMPlexMono-Medium.ttf")format("truetype");font-weight:500;}
+  html,body{margin:0;background:#F3F3F0;overflow:hidden}
+  canvas{display:block;width:1920px;height:1080px}
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<script src="timeline.js"></script>
+<script src="film.js"></script>
+<script>
+window.READY.then(() => {
+  const m = location.search.match(/t=([0-9.]+)/);
+  if (m) window.seek(parseFloat(m[1]));
+  window.FRAME_OK = true;
+});
+</script>
+</body>
+</html>
