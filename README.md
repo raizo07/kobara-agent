@@ -11,6 +11,18 @@ tagged trace on Celo.
 The vendor keeps custody the whole time. They do not hold crypto, do not see a card, and
 can revoke the agent's spending authority in one transaction.
 
+## Onchain identity
+
+| | |
+|---|---|
+| Agent wallet (ERC-8004 owner + payment address) | `0x65C59887eb38Bbf77618bA889A4415015e3e872B` |
+| ERC-8004 agent id | **10337** |
+| Registration tx (tagged `celo_2117b3780a21`) | [0xceeb427f…3890](https://celoscan.io/tx/0xceeb427fef44853d15fd198529fe9bddf1b166e9704f845a72c8a93f76df3890) |
+| Registration file | [agent-card.json](https://raw.githubusercontent.com/raizo07/kobara-agent/main/agent-card.json) |
+| Attribution tag | `celo_2117b3780a21` |
+
+Verify the tag yourself: `npm run verify -- 0xceeb427f…3890` → `["celo_2117b3780a21"]`.
+
 ## The job, concretely
 
 | Step | What happens | Primitive |
