@@ -1,5 +1,16 @@
 # Kobara — the market run, done by an agent you can audit
 
+**What it is:** a procurement agent for small market vendors on Celo mainnet, with a capped
+session wallet, a proof-of-human wholesale gate, and delivery confirmed onchain.
+**For:** a provisions trader in Lagos who restocks weekly and has no receipt for any of it.
+**Why it is different:** identity changes the *price* a supplier quotes, and the agent can buy
+from card-only wholesalers a crypto-only agent cannot touch. See [The wedge](#the-wedge-why-not-another-payout-agent).
+**Status:** identity and console are live; the conversion, Self gate, Altana session and Agent
+Vault checkout are specified and **not built** — [JUDGE.md](JUDGE.md) lists both the claims and the
+anti-claims.
+**Verify in one click:** [agent #10337](https://celoscan.io/tx/0xceeb427fef44853d15fd198529fe9bddf1b166e9704f845a72c8a93f76df3890) ·
+[console](https://raizo07.github.io/kobara-agent/) · [`docs/FACTS.json`](docs/FACTS.json) · [`llms.txt`](llms.txt)
+
 ![Kobara console](assets/submission/04-live-console.png)
 
 > *Kobara* — from **kobo**, the smallest unit of the naira. Small money, real stock.
@@ -15,15 +26,12 @@ can revoke the agent's spending authority in one transaction.
 
 ## Watch it
 
-**[Kobara — the film](https://raizo07.github.io/kobara-agent/demo/kobara.mp4)** · 120 s · 1920×1080 · 30 fps.
+[60-second screen recording of the live console](https://raizo07.github.io/kobara-agent/demo/walkthrough.mp4)
+— no narration, no cuts. Every number on screen is read from Celo mainnet or from the CI-refreshed
+Textile FX snapshot while it records.
 
-One timeline drives picture and sound: 48 bars at 96 BPM, 12 scenes on bar lines, 163 events on the
-grid, so every hit in the picture is a hit in the score. The picture is `seek(t)`, a pure function of
-time; the score is synthesised from the same events with numpy, and the master is normalised to
-−14 LUFS. Sources in [`film/`](film/README.md).
-
-There is also a [17-second raw screen recording](https://raizo07.github.io/kobara-agent/demo/walkthrough.mp4)
-of the console, with no narration and no cuts.
+A 120-second scored film also lives in [`film/`](film/README.md); it is a design artefact, not
+evidence of the product working, and the recording above is the honest demo.
 
 ## Onchain identity
 

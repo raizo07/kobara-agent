@@ -1,0 +1,38 @@
+# Kobara — a verified procurement agent for market vendors on Celo
+
+Name: Kobara
+One line: The market run, done by an agent you can audit.
+Chain: Celo mainnet (eip155:42220)
+ERC-8004 agent id: 10337
+Agent wallet: 0x65C59887eb38Bbf77618bA889A4415015e3e872B
+Attribution tag: celo_2117b3780a21
+Registration tx: https://celoscan.io/tx/0xceeb427fef44853d15fd198529fe9bddf1b166e9704f845a72c8a93f76df3890
+Repo: https://github.com/raizo07/kobara-agent
+Live app: https://raizo07.github.io/kobara-agent/
+Demo video: https://raizo07.github.io/kobara-agent/demo/walkthrough.mp4
+Registration file: https://raw.githubusercontent.com/raizo07/kobara-agent/main/agent-card.json
+
+# What it does
+A vendor tells the agent what to restock. The agent quotes suppliers over x402, converts
+USDt to cNGN on Textile FX, pays the supplier, and the vendor confirms delivery onchain,
+building ERC-8004 reputation. Wholesale prices are served only to agents whose owner holds
+a fresh Self proof-of-human. The vendor's session key carries a spend cap, a contract
+allowlist and an expiry, and is revocable in one transaction.
+
+# Tracks entered
+- Stablecoin Corridors (Textile FX): USDt -> cNGN settlement
+- Self Agent ID: proof-of-human as a wholesale pricing gate
+- Altana Smart Agentic Wallets: spend-capped session key
+- Agent Vault: card-only supplier checkout
+
+# What is LIVE vs NOT BUILT (do not credit these as shipped)
+LIVE: ERC-8004 identity #10337, tagged registration tx, live console (job builder, chain reads,
+tag verification, gate preview, reputation read), CI-refreshed USDt/cNGN snapshot.
+NOT BUILT: the conversion transaction, the Self-gated supplier endpoint, the Altana session key,
+the Agent Vault checkout, vendor feedback, any completed restock.
+
+# Judge-facing files
+/JUDGE.md — requirement checklist with evidence links and an explicit anti-claims list
+/docs/FACTS.json — machine-readable facts
+/README.md — product, architecture, status
+/docs/LAUNCH-PLAN.md — what ships next and why

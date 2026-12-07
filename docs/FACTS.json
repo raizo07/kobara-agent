@@ -1,0 +1,44 @@
+{
+  "project": "Kobara",
+  "tagline": "The market run, done by an agent you can audit.",
+  "chainId": 42220,
+  "network": "eip155:42220",
+  "agentId": 10337,
+  "agentWallet": "0x65C59887eb38Bbf77618bA889A4415015e3e872B",
+  "attributionTag": "celo_2117b3780a21",
+  "registrationTx": "0xceeb427fef44853d15fd198529fe9bddf1b166e9704f845a72c8a93f76df3890",
+  "registry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+  "reputationRegistry": "0x8004BAa17C55a88189AE136b182e5fdA19dE9b63",
+  "tokens": {
+    "USDT": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+    "cNGN": "0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f"
+  },
+  "urls": {
+    "repo": "https://github.com/raizo07/kobara-agent",
+    "app": "https://raizo07.github.io/kobara-agent/",
+    "video": "https://raizo07.github.io/kobara-agent/demo/walkthrough.mp4",
+    "registrationFile": "https://raw.githubusercontent.com/raizo07/kobara-agent/main/agent-card.json",
+    "rateSnapshot": "https://raw.githubusercontent.com/raizo07/kobara-agent/main/rates/cngn.json"
+  },
+  "tracks": [
+    "stablecoin-corridors",
+    "self-agent-id",
+    "altana",
+    "agent-vault"
+  ],
+  "status": {
+    "live": [
+      "erc8004-identity",
+      "tagged-registration-tx",
+      "live-console",
+      "ci-rate-snapshot"
+    ],
+    "notBuilt": [
+      "fx-conversion-tx",
+      "self-gated-endpoint",
+      "altana-session",
+      "agent-vault-checkout",
+      "named-user-receipt"
+    ]
+  }
+}
