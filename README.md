@@ -167,6 +167,10 @@ Honest, because judges read repos and reward accuracy:
 
 ## Run it
 
+`npm test` runs 13 assertions over the files that carry the claims — the tag round-trips, the
+registration file agrees with agent #10337, the rate snapshot is timed and sourced, and the film
+timeline sits on the bar grid.
+
 ```bash
 cp .env.example .env      # PRIVATE_KEY, ATTRIBUTION_TAG from your entry page
 npm i
