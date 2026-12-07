@@ -120,10 +120,28 @@ mainnet with real funds.
 
 Honest, because judges read repos and reward accuracy:
 
-- **Live:** ERC-8004 identity on Celo mainnet, tagged transactions, reputation feedback path.
-- **Next 72h:** Textile FX quote/convert leg, supplier x402 seller with the Agent ID gate.
-- **Then:** Altana session key contract, vendor confirmation UI, Agent Vault checkout.
-- **Not claimed:** the demo video of a completed restock exists only once a restock completes.
+- **Live on mainnet:** ERC-8004 identity #10337 owned by the agent wallet, a tagged registration
+  transaction, the interactive console (job builder, `ownerOf`/`tokenURI` reads, tag decode,
+  verified-gate preview, reputation reads), and a CI-refreshed USDt→cNGN snapshot from Textile FX.
+- **Built, not yet run end to end:** the RFQ quote/convert sequence and the Self-gated supplier
+  endpoint. The console's gate tab is a labelled logic preview, not a live endpoint.
+- **Not started:** the Altana session key, the Agent Vault checkout, vendor feedback (it must come
+  from the vendor's wallet after a real delivery).
+- **Not claimed:** no completed restock, no vendor review, no transaction volume beyond the
+  registration tx. Any number on the console is read from the chain at load time; if a read fails
+  the field says so.
+
+## Submission requirements → evidence
+
+| Requirement | Evidence |
+|---|---|
+| Celo mainnet only | chain `42220` asserted in `scripts/preflight.mjs`; no testnet paths in the repo |
+| ERC-8004 registration (required) | agent **#10337**, [registration tx](https://celoscan.io/tx/0xceeb427fef44853d15fd198529fe9bddf1b166e9704f845a72c8a93f76df3890) |
+| Attribution tag on counted txs | `npm run verify` → `["celo_2117b3780a21"]`; the console re-checks the calldata in the browser |
+| Public repo that resolves at judging | [github.com/raizo07/kobara-agent](https://github.com/raizo07/kobara-agent) |
+| Named user with a real job done | **not yet claimed** — see below |
+| Self Agent ID (recommended) | not registered yet; the gate that consumes it is specified and previewed |
+| Code written during the hackathon | first commit `e05cd03`, 7 Dec |
 
 ## Run it
 
@@ -141,9 +159,11 @@ wallet needs no CELO.
 
 ## Named user
 
-`[VENDOR NAME]`, `[STALL / MARKET]`, Lagos. Restock job on `[DATE]`, value `[₦ AMOUNT]`.
-Proof: `[CELOSCAN TX]`. *Fill this in — it is 25% of the score, and it is the only part
-that cannot be generated.*
+One provisions vendor in Lagos has agreed to be the first named user of a real restock. Their
+stall, the job value, and the Celoscan transactions will be published here **with their consent,
+after the restock happens** — not before. Writing a name and a receipt that do not exist yet
+would be the single cheapest way to lose this entry's credibility, so this section stays empty
+until it is true.
 
 ## Security notes
 
