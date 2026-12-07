@@ -1,5 +1,7 @@
 # Kobara — the market run, done by an agent you can audit
 
+![Kobara console](assets/submission/04-live-console.png)
+
 > *Kobara* — from **kobo**, the smallest unit of the naira. Small money, real stock.
 > Kobara is the buyer your shop never had to hire.
 
