@@ -3,171 +3,483 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Kobara — agent console</title>
-<meta name="description" content="Live onchain identity for Kobara, a verified procurement agent for market vendors on Celo." />
+<title>Kobara — job console</title>
+<meta name="description" content="Kobara: the market run, done by an agent you can audit. Live ERC-8004 identity, spend-capped job planning, and the verified-agent gate — all on Celo mainnet." />
 <meta property="og:title" content="Kobara — the market run, done by an agent you can audit" />
 <meta property="og:image" content="https://raw.githubusercontent.com/raizo07/kobara-agent/main/assets/social-preview.png" />
 <link rel="icon" href="https://raw.githubusercontent.com/raizo07/kobara-agent/main/assets/icon-512.png" />
 <style>
   :root{
-    --green:#0E3025; --green-2:#061A14; --cream:#F6EFDE; --gold:#E8B23A;
-    --mute:#93A99C; --line:#1E4A3A; --ok:#5BD08A; --bad:#E2705C;
+    --green:#0E3025; --green-2:#061A14; --cream:#F6EFDE; --gold:#E8B23A; --mute:#93A99C;
+    --line:#1E4A3A; --ok:#5BD08A; --bad:#E2705C; --warn:#E8B23A;
     --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+    --r:14px;
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{margin:0;background:var(--green);color:var(--cream);
     font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;line-height:1.5}
-  .wrap{max-width:1080px;margin:0 auto;padding:40px 24px 80px}
-  header{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-  header img{width:64px;height:64px;border-radius:16px}
-  h1{font-size:34px;margin:0;letter-spacing:.5px}
-  .pitch{color:var(--gold);font-size:16px;margin:2px 0 0}
-  .live{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);
-    border:1px solid var(--line);padding:7px 12px;border-radius:99px}
+    -webkit-font-smoothing:antialiased;line-height:1.45}
+  .wrap{max-width:1080px;margin:0 auto;padding:36px 22px 90px}
+  header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header img{width:58px;height:58px;border-radius:15px}
+  h1{font-size:30px;margin:0;letter-spacing:.6px}
+  .pitch{color:var(--gold);font-size:15px;margin:1px 0 0}
+  .live{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);
+    border:1px solid var(--line);padding:7px 12px;border-radius:99px;white-space:nowrap}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(91,208,138,.15)}
-  h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--mute);margin:44px 0 14px;font-weight:600}
-  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-  .card{background:var(--green-2);border:1px solid var(--line);border-radius:16px;padding:20px}
-  .row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed rgba(147,169,156,.18);font-size:14px}
+  .dot.bad{background:var(--bad);box-shadow:0 0 0 4px rgba(226,112,92,.15)}
+  nav{display:flex;gap:6px;margin:30px 0 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);
+    padding:12px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  nav button[aria-selected="true"]{color:var(--cream);border-bottom-color:var(--gold)}
+  nav button:hover{color:var(--cream)}
+  section{display:none;padding-top:26px}
+  section.active{display:block}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+  .card{background:var(--green-2);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+  .card h3{margin:0 0 14px;font-size:13px;text-transform:uppercase;letter-spacing:.13em;color:var(--mute);font-weight:600}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;
+    border-bottom:1px dashed rgba(147,169,156,.16);font-size:14px;align-items:center}
   .row:last-child{border-bottom:0}
-  .k{color:var(--mute)}
-  .v{font-family:var(--mono);font-size:13px;text-align:right;word-break:break-all}
+  .k{color:var(--mute);flex:0 0 auto}
+  .v{font-family:var(--mono);font-size:12.5px;text-align:right;word-break:break-word}
   .v.ok{color:var(--ok)} .v.bad{color:var(--bad)}
-  .big{font-size:28px;font-weight:700;font-family:var(--mono)}
-  .tag{display:inline-block;background:rgba(232,178,58,.13);color:var(--gold);border:1px solid rgba(232,178,58,.35);
-    padding:5px 10px;border-radius:8px;font-family:var(--mono);font-size:13px}
-  ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
-  ol.steps li{position:relative;padding:14px 0 14px 46px;border-bottom:1px solid rgba(147,169,156,.14);font-size:14px}
-  ol.steps li:last-child{border-bottom:0}
-  ol.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;left:0;top:12px;
-    color:var(--gold);font-family:var(--mono);font-weight:700}
-  ol.steps b{display:block;font-size:15px}
-  ol.steps span{color:var(--mute)}
-  .note{font-size:13px;color:var(--mute)}
-  .note b{color:var(--cream)}
+  .big{font-size:26px;font-weight:700;font-family:var(--mono)}
+  .tag{background:rgba(232,178,58,.13);color:var(--gold);border:1px solid rgba(232,178,58,.35);
+    padding:4px 9px;border-radius:8px;font-family:var(--mono);font-size:12.5px;display:inline-block}
+  label{font-size:12px;color:var(--mute);display:block;margin-bottom:5px;letter-spacing:.03em}
+  input,select{background:#08211A;border:1px solid var(--line);color:var(--cream);border-radius:9px;
+    padding:9px 10px;font:inherit;font-size:14px;width:100%}
+  input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  input[type=number]{font-family:var(--mono)}
+  button.btn{background:transparent;border:1px solid var(--line);color:var(--cream);padding:9px 14px;
+    border-radius:10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  button.btn:hover{border-color:var(--gold);color:var(--gold)}
+  button.btn.primary{background:var(--gold);border-color:var(--gold);color:#231A05}
+  button.btn.primary:hover{filter:brightness(1.06);color:#231A05}
+  button.btn:disabled{opacity:.45;cursor:not-allowed}
+  .items{margin-top:6px}
+  .item{display:grid;grid-template-columns:1fr 110px 92px 34px;gap:8px;margin-bottom:8px;align-items:end}
+  .item .x{background:none;border:1px solid var(--line);color:var(--mute);border-radius:9px;
+    width:34px;height:38px;cursor:pointer;font-size:15px;line-height:1}
+  .item .x:hover{color:var(--bad);border-color:var(--bad)}
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;
+    padding-top:14px;border-top:1px solid var(--line)}
+  .total .amt{font-family:var(--mono);font-size:22px;font-weight:700}
+  .banner{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:13px;border:1px solid}
+  .banner.ok{color:var(--ok);border-color:rgba(91,208,138,.35);background:rgba(91,208,138,.08)}
+  .banner.bad{color:var(--bad);border-color:rgba(226,112,92,.35);background:rgba(226,112,92,.08)}
+  pre{background:#04120E;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;
+    font-family:var(--mono);font-size:12.5px;line-height:1.6;margin:12px 0 0;max-height:340px}
+  .hint{font-size:12.5px;color:var(--mute);margin:10px 0 0}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .gateout{font-family:var(--mono);font-size:12.5px;white-space:pre-wrap;background:#04120E;
+    border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;min-height:96px}
+  .statusline{font-size:14px;font-weight:700}
+  .statusline.ok{color:var(--ok)} .statusline.bad{color:var(--bad)} .statusline.warn{color:var(--gold)}
+  .radios{display:flex;gap:10px;flex-wrap:wrap}
+  .radio{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;cursor:pointer;
+    display:flex;align-items:center;gap:8px;background:#08211A}
+  .radio input{width:auto;margin:0}
+  footer{margin-top:54px;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
   a{color:var(--gold)}
-  button{background:transparent;border:1px solid var(--line);color:var(--cream);padding:9px 14px;border-radius:10px;
-    font-size:13px;cursor:pointer;font-family:inherit}
-  button:hover{border-color:var(--gold);color:var(--gold)}
-  footer{margin-top:52px;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
-  .err{color:var(--bad);font-size:13px}
-  @media(max-width:560px){h1{font-size:26px}.live{margin-left:0}}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media(max-width:620px){
+    h1{font-size:25px}.live{margin-left:0;margin-top:6px}
+    .item{grid-template-columns:1fr 1fr 70px 34px}
+    .v{font-size:11.5px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <img src="https://raw.githubusercontent.com/raizo07/kobara-agent/main/assets/logo.png" alt="Kobara" />
-    <div>
-      <h1>KOBARA</h1>
-      <p class="pitch">The market run, done by an agent you can audit.</p>
-    </div>
-    <div class="live"><span class="dot"></span><span id="chain-label">Celo mainnet</span></div>
-  </header>
+<header>
+  <img src="https://raw.githubusercontent.com/raizo07/kobara-agent/main/assets/logo.png" alt="Kobara logo" />
+  <div>
+    <h1>KOBARA</h1>
+    <p class="pitch">The market run, done by an agent you can audit.</p>
+  </div>
+  <div class="live"><span class="dot" id="dot"></span><span id="chain-label">Celo mainnet</span></div>
+</header>
 
-  <h2>Agent identity — read live from chain</h2>
+<nav role="tablist" aria-label="Kobara console">
+  <button role="tab" aria-selected="true"  data-tab="job">New job</button>
+  <button role="tab" aria-selected="false" data-tab="identity">Identity</button>
+  <button role="tab" aria-selected="false" data-tab="gate">Verified gate</button>
+  <button role="tab" aria-selected="false" data-tab="reputation">Reputation</button>
+</nav>
+
+<!-- ───────────────────────── JOB ───────────────────────── -->
+<section id="job" class="active">
   <div class="grid">
     <div class="card">
+      <h3>Market run</h3>
+      <div class="items" id="items"></div>
+      <button class="btn" id="add-item">+ Add item</button>
+
+      <div class="total">
+        <span class="k">Total</span>
+        <span class="amt" id="total">₦0</span>
+      </div>
+      <div id="capbanner" class="banner ok">within the cap</div>
+
+      <div style="margin-top:16px">
+        <label for="budget">Daily spend cap (₦)</label>
+        <input id="budget" type="number" min="0" step="500" value="200000" />
+      </div>
+      <div style="margin-top:16px">
+        <label for="expiry">Session expiry</label>
+        <select id="expiry">
+          <option value="1">1 hour — one run</option>
+          <option value="24" selected>24 hours</option>
+          <option value="168">7 days — standing order</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>What the agent may touch</h3>
+      <label style="margin-bottom:10px">Contract allowlist</label>
+      <div class="radios" style="flex-direction:column;align-items:stretch">
+        <label class="radio"><input type="checkbox" class="allow" value="0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f" checked>
+          cNGN token <span class="tag" style="margin-left:auto">0xF682…1a4f</span></label>
+        <label class="radio"><input type="checkbox" class="allow" value="0xa9AA0a64769cBed4d3B1Ceb4Df01CdE915C235b3" checked>
+          Textile FX reactor <span class="tag" style="margin-left:auto">0xa9AA…35b3</span></label>
+        <label class="radio"><input type="checkbox" class="allow" value="0x65C59887eb38Bbf77618bA889A4415015e3e872B" checked>
+          supplier payTo <span class="tag" style="margin-left:auto">raizo07</span></label>
+      </div>
+      <p class="hint">Allowlist, cap and expiry are what the vendor signs. Nothing outside them can be called,
+        and the whole session dies in one transaction.</p>
+      <div class="actions">
+        <button class="btn primary" id="generate">Generate job spec</button>
+        <button class="btn" id="reset">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Job spec — what you hand the agent</h3>
+    <div id="jobout" class="hint">Fill the run above, then generate the spec. Nothing is signed here: this page
+      has no wallet access, which is why it can be public.</div>
+    <div class="actions" id="jobactions" hidden>
+      <button class="btn" id="copy">Copy JSON</button>
+      <button class="btn" id="download">Download job.json</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── IDENTITY ───────────────────────── -->
+<section id="identity">
+  <div class="grid">
+    <div class="card">
+      <h3>Read from Celo mainnet</h3>
       <div class="row"><span class="k">ERC-8004 agent</span><span class="big" id="agent-id">#10337</span></div>
-      <div class="row"><span class="k">Owner (from ownerOf)</span><span class="v" id="owner">reading…</span></div>
+      <div class="row"><span class="k">Owner · ownerOf()</span><span class="v" id="owner">reading…</span></div>
       <div class="row"><span class="k">Matches registered wallet</span><span class="v" id="owner-check">…</span></div>
+      <div class="row"><span class="k">tokenURI · points at</span><span class="v" id="tokenuri">…</span></div>
+      <div class="row"><span class="k">Registration tx</span><span class="v" id="tx-status">…</span></div>
+      <div class="row"><span class="k">Block</span><span class="v" id="tx-block">—</span></div>
+      <div class="row"><span class="k">Tag in calldata</span><span class="v" id="tag-check">…</span></div>
       <div class="row"><span class="k">Attribution tag</span><span class="tag">celo_2117b3780a21</span></div>
+      <div class="actions">
+        <button class="btn" id="refresh">Re-read from chain</button>
+      </div>
+      <div class="hint" id="read-at"></div>
     </div>
     <div class="card">
-      <div class="row"><span class="k">Registration tx</span><span class="v" id="tx-status">reading…</span></div>
-      <div class="row"><span class="k">Block</span><span class="v" id="tx-block">—</span></div>
-      <div class="row"><span class="k">Tag present in calldata</span><span class="v" id="tag-check">…</span></div>
-      <div class="row"><span class="k">Registry</span><span class="v">0x8004A169…a432</span></div>
-      <button id="refresh" style="margin-top:14px">Re-read from chain</button>
-      <div class="err" id="err" hidden></div>
+      <h3>Registration file · agent-card.json</h3>
+      <pre id="cardjson">fetching…</pre>
     </div>
   </div>
+</section>
 
-  <h2>How a job runs</h2>
-  <div class="card">
-    <ol class="steps">
-      <li><b>Vendor grants a session key</b><span>spend cap · contract allowlist · expiry · revocable in one transaction</span></li>
-      <li><b>Agent quotes suppliers</b><span>each quote is a paid x402 call in USDt</span></li>
-      <li><b>Wholesale tier unlocks</b><span>served only to agents whose owner holds a fresh Self proof-of-human</span></li>
-      <li><b>USDt → cNGN → supplier paid</b><span>Textile FX conversion; card-only suppliers through Agent Vault</span></li>
-      <li><b>Vendor confirms delivery</b><span>their own wallet posts feedback, building portable ERC-8004 reputation</span></li>
-    </ol>
+<!-- ───────────────────────── GATE ───────────────────────── -->
+<section id="gate">
+  <div class="grid">
+    <div class="card">
+      <h3>Who gets wholesale prices</h3>
+      <p class="hint" style="margin-top:0">Pick the state of the agent asking for a quote. The supplier endpoint
+        answers below. This is the decision rule the service runs — a logic preview of the 402 gate, not a live
+        endpoint (that leg is next in the build).</p>
+      <div class="radios" style="flex-direction:column;align-items:stretch;margin-top:14px">
+        <label class="radio"><input type="radio" name="proof" value="none" checked>
+          No human proof — anonymous agent</label>
+        <label class="radio"><input type="radio" name="proof" value="expired">
+          Proof expired — registered 13 months ago</label>
+        <label class="radio"><input type="radio" name="proof" value="fresh">
+          Fresh proof — Self Agent ID, verified today</label>
+      </div>
+      <div class="row" style="border-bottom:0"><span class="k">Wholesale tier</span>
+        <span class="statusline" id="tier">refused</span></div>
+    </div>
+    <div class="card">
+      <h3>Supplier response</h3>
+      <div class="gateout" id="gateout"></div>
+      <p class="hint">The rule is <code>hasHumanProof &amp;&amp; isProofFresh</code>. Self's own SDK warns that
+        <code>isVerifiedAgent()</code> stays true after expiry, so the freshness half is checked explicitly —
+        that is why "expired" is refused rather than served.</p>
+    </div>
   </div>
+</section>
 
-  <h2>Status — written to be checked, not believed</h2>
-  <div class="card note">
-    <p><b>Live now:</b> the ERC-8004 identity above (read from Celo mainnet in this page), the tagged registration
-    transaction, and the agent wallet. <b>Next:</b> the Textile FX conversion leg, the Self-gated supplier
-    endpoint, and the Altana session key.</p>
-    <p>This console is deliberately not a mock-up: every number on it is fetched from the chain at load time.
-    If an RPC call fails, the field says so instead of showing a plausible placeholder.</p>
+<!-- ───────────────────────── REPUTATION ───────────────────────── -->
+<section id="reputation">
+  <div class="grid">
+    <div class="card">
+      <h3>Reputation registry</h3>
+      <div class="row"><span class="k">Reviewers · getClients()</span><span class="v" id="clients">reading…</span></div>
+      <div class="row"><span class="k">Vendor feedback</span><span class="v" id="feedback">…</span></div>
+      <div class="row"><span class="k">Registry</span><span class="v">0x8004BAa1…9b63</span></div>
+      <div class="actions"><button class="btn" id="refresh-rep">Re-read from chain</button></div>
+    </div>
+    <div class="card">
+      <h3>Why this is empty, on purpose</h3>
+      <p class="hint" style="margin-top:0">Feedback can only come from the vendor's wallet, and only after a real
+        delivery — the registry rejects self-feedback, and a rating from a throwaway key would be padding.
+        So the honest state today is <b>no reviews</b>, and the field says so instead of showing a fake 5.0.</p>
+      <p class="hint">When the first restock lands, the vendor's confirmation is what fills this in.</p>
+    </div>
   </div>
+</section>
 
-  <footer>
-    <a href="https://github.com/raizo07/kobara-agent">github.com/raizo07/kobara-agent</a>
-    <a href="https://celoscan.io/tx/0xceeb427fef44853d15fd198529fe9bddf1b166e9704f845a72c8a93f76df3890">registration tx on Celoscan</a>
-    <a href="https://8004scan.io">8004scan</a>
-  </footer>
+<footer>
+  <a href="https://github.com/raizo07/kobara-agent">github.com/raizo07/kobara-agent</a>
+  <a href="https://celoscan.io/tx/0xceeb427fef44853d15fd198529fe9bddf1b166e9704f845a72c8a93f76df3890">registration tx</a>
+  <a href="https://8004scan.io">8004scan</a>
+</footer>
 </div>
 
 <script>
 const RPC = "https://forno.celo.org";
 const IDENTITY = "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432";
+const REPUTATION = "0x8004BAa17C55a88189AE136b182e5fdA19dE9b63";
 const AGENT_ID = 10337n;
 const EXPECTED_OWNER = "0x65C59887eb38Bbf77618bA889A4415015e3e872B";
 const TX = "0xceeb427fef44853d15fd198529fe9bddf1b166e9704f845a72c8a93f76df3890";
 const TAG = "celo_2117b3780a21";
+const CARD = "https://raw.githubusercontent.com/raizo07/kobara-agent/main/agent-card.json";
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
 
-const $ = (id) => document.getElementById(id);
-const set = (id, text, cls) => { const el = $(id); el.textContent = text; if (cls) el.className = "v " + cls; };
-
+/* ---------- rpc ---------- */
 async function rpc(method, params) {
   const res = await fetch(RPC, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
   });
-  const json = await res.json();
-  if (json.error) throw new Error(json.error.message || "rpc error");
-  return json.result;
+  const j = await res.json();
+  if (j.error) throw new Error(j.error.message || "rpc error");
+  return j.result;
+}
+const hex = (s) => "0x" + Array.from(new TextEncoder().encode(s)).map(b => b.toString(16).padStart(2, "0")).join("");
+const word = (n) => BigInt(n).toString(16).padStart(64, "0");
+const dec = (h) => parseInt(h.slice(2), 16);
+function decodeString(h) {
+  try {
+    const off = dec(h.slice(0, 66)) * 2;
+    const len = dec("0x" + h.slice(2 + off, 2 + off + 64)) * 2;
+    const data = h.slice(2 + off + 64, 2 + off + 64 + len);
+    return new TextDecoder().decode(new Uint8Array(data.match(/.{2}/g).map(b => parseInt(b, 16))));
+  } catch { return "(unreadable)"; }
+}
+function decodeAddressArray(h) {
+  try {
+    const off = dec(h.slice(0, 66)) * 2;
+    const n = dec("0x" + h.slice(2 + off, 2 + off + 64));
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const start = 2 + off + 64 + i * 64;
+      out.push("0x" + h.slice(start + 24, start + 64));
+    }
+    return out;
+  } catch { return []; }
 }
 
-function toHex(s) { return "0x" + Array.from(new TextEncoder().encode(s)).map(b => b.toString(16).padStart(2, "0")).join(""); }
+/* ---------- tabs ---------- */
+$$('nav button').forEach(btn => btn.addEventListener('click', () => {
+  $$('nav button').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+  $$('section').forEach(s => s.classList.toggle('active', s.id === btn.dataset.tab));
+}));
 
-async function read() {
-  $("err").hidden = true;
+/* ---------- identity ---------- */
+async function loadIdentity() {
   const chainId = await rpc("eth_chainId", []);
-  $("chain-label").textContent = chainId === "0xa4ec" ? "Celo mainnet · live" : "chain " + chainId;
+  const isCelo = chainId === "0xa4ec";
+  $("#chain-label").textContent = isCelo ? "Celo mainnet · live" : "chain " + chainId;
+  $("#dot").classList.toggle("bad", !isCelo);
 
-  // ownerOf(uint256) -> 0x6352211e
-  const data = "0x6352211e" + AGENT_ID.toString(16).padStart(64, "0");
-  const ownerRaw = await rpc("eth_call", [{ to: IDENTITY, data }, "latest"]);
-  const owner = "0x" + ownerRaw.slice(-40);
-  $("owner").textContent = owner;
+  const owner = "0x" + (await rpc("eth_call", [{ to: IDENTITY, data: "0x6352211e" + word(AGENT_ID) }, "latest"])).slice(-40);
+  $("#owner").textContent = owner;
   const match = owner.toLowerCase() === EXPECTED_OWNER.toLowerCase();
-  set("owner-check", match ? "yes" : "no", match ? "ok" : "bad");
+  const oc = $("#owner-check");
+  oc.textContent = match ? "yes" : "no";
+  oc.className = "v " + (match ? "ok" : "bad");
+
+  const uri = decodeString(await rpc("eth_call", [{ to: IDENTITY, data: "0xc87b56dd" + word(AGENT_ID) }, "latest"]));
+  $("#tokenuri").textContent = uri.replace("https://raw.githubusercontent.com/", "");
 
   const tx = await rpc("eth_getTransactionByHash", [TX]);
   const rc = await rpc("eth_getTransactionReceipt", [TX]);
-  set("tx-status", rc && rc.status === "0x1" ? "confirmed" : "not confirmed", rc && rc.status === "0x1" ? "ok" : "bad");
-  $("tx-block").textContent = tx && tx.blockNumber ? parseInt(tx.blockNumber, 16) : "—";
+  const confirmed = rc && rc.status === "0x1";
+  $("#tx-status").textContent = confirmed ? "confirmed" : "unconfirmed";
+  $("#tx-status").className = "v " + (confirmed ? "ok" : "bad");
+  $("#tx-block").textContent = tx.blockNumber ? parseInt(tx.blockNumber, 16).toLocaleString() : "—";
+  const hasTag = tx.input.toLowerCase().includes(hex(TAG).slice(2));
+  $("#tag-check").textContent = hasTag ? "yes — " + TAG : "not found";
+  $("#tag-check").className = "v " + (hasTag ? "ok" : "bad");
+  $("#read-at").textContent = "read at " + new Date().toLocaleTimeString() + " · forno.celo.org";
 
-  const hasTag = !!(tx && tx.input && tx.input.toLowerCase().includes(toHex(TAG).slice(2)));
-  set("tag-check", hasTag ? "yes — decodes to " + TAG : "not found", hasTag ? "ok" : "bad");
+  const card = await fetch(CARD, { cache: "no-store" });
+  $("#cardjson").textContent = JSON.stringify(await card.json(), null, 2);
 }
 
-$("refresh").addEventListener("click", () => read().catch(err => {
-  $("err").hidden = false;
-  $("err").textContent = "RPC read failed: " + err.message;
-}));
+/* ---------- reputation ---------- */
+async function loadReputation() {
+  const res = await rpc("eth_call", [{ to: REPUTATION, data: "0x42dd519c" + word(AGENT_ID) }, "latest"]);
+  const clients = decodeAddressArray(res);
+  $("#clients").textContent = clients.length ? clients.join(", ") : "none yet";
+  $("#clients").className = "v " + (clients.length ? "" : "bad");
+  $("#feedback").textContent = clients.length ? clients.length + " review(s)" : "no reviews — honest empty state";
+  $("#feedback").className = "v " + (clients.length ? "ok" : "bad");
+}
 
-read().catch(err => {
-  $("err").hidden = false;
-  $("err").textContent = "RPC read failed: " + err.message;
-  set("owner", "unavailable", "bad");
-  set("tx-status", "unavailable", "bad");
+/* ---------- job builder ---------- */
+const DEFAULTS = [
+  { name: "Indomie carton", unit: 18500, qty: 5 },
+  { name: "Eggs crate", unit: 4200, qty: 2 },
+  { name: "Rice (50kg bag)", unit: 62000, qty: 1 },
+];
+let items = JSON.parse(localStorage.getItem("kobara.items") || "null") || DEFAULTS;
+if (!Array.isArray(items) || items.length === 0) items = DEFAULTS.map(x => ({ ...x }));
+
+const naira = (n) => "₦" + Number(n || 0).toLocaleString("en-NG");
+const total = () => items.reduce((s, i) => s + Math.max(0, Number(i.unit) || 0) * Math.max(0, Number(i.qty) || 0), 0);
+
+function render() {
+  const host = $("#items");
+  host.innerHTML = "";
+  items.forEach((it, i) => {
+    const row = document.createElement("div");
+    row.className = "item";
+    row.innerHTML = `
+      <div><label for="n${i}">Item</label><input id="n${i}" value="${String(it.name).replace(/"/g, "&quot;")}" placeholder="Item" /></div>
+      <div><label for="u${i}">Unit ₦</label><input id="u${i}" type="number" min="0" step="50" value="${it.unit}" /></div>
+      <div><label for="q${i}">Qty</label><input id="q${i}" type="number" min="1" step="1" value="${it.qty}" /></div>
+      <button class="x" aria-label="Remove ${String(it.name).replace(/"/g, "&quot;")}">×</button>`;
+    row.querySelector("#n" + i).addEventListener("input", e => { items[i].name = e.target.value; persist(); });
+    row.querySelector("#u" + i).addEventListener("input", e => { items[i].unit = Number(e.target.value); persist(); });
+    row.querySelector("#q" + i).addEventListener("input", e => { items[i].qty = Number(e.target.value); persist(); });
+    row.querySelector(".x").addEventListener("click", () => {
+      if (items.length === 1) return;
+      items.splice(i, 1); render();
+    });
+    host.appendChild(row);
+  });
+  persist();
+}
+
+function persist() {
+  localStorage.setItem("kobara.items", JSON.stringify(items));
+  const t = total();
+  $("#total").textContent = naira(t);
+  const cap = Number($("#budget").value) || 0;
+  const b = $("#capbanner");
+  if (t > cap) {
+    b.className = "banner bad";
+    b.textContent = "over cap by " + naira(t - cap) + " — the agent would refuse this run, not negotiate it";
+  } else if (t > cap * 0.85) {
+    b.className = "banner ok";
+    b.textContent = naira(cap - t) + " of headroom left — relay fees come out of the cap";
+  } else {
+    b.className = "banner ok";
+    b.textContent = "within the cap · " + naira(cap - t) + " unused";
+  }
+  $("#generate").disabled = t === 0 || t > cap;
+  const g = $("#jobout");
+  if (g.dataset.generated === "1") g.textContent = "Run changed — regenerate the spec.";
+}
+
+function jobSpec() {
+  const allow = $$(".allow").filter(c => c.checked).map(c => c.value);
+  const hours = Number($("#expiry").value);
+  const clean = items.filter(i => i.name.trim() && Number(i.qty) > 0);
+  return {
+    agent: "kobara/0.1",
+    agentId: Number(AGENT_ID),
+    network: "eip155:42220",
+    attributionTag: TAG,
+    job: { type: "market_restock", items: clean.map(i => ({ name: i.name.trim(), unitNgn: Number(i.unit), qty: Number(i.qty) })) },
+    limits: {
+      spendCapNgn: Number($("#budget").value),
+      totalNgn: clean.reduce((s, i) => s + Number(i.unit) * Number(i.qty), 0),
+      expiresAt: new Date(Date.now() + hours * 3600e3).toISOString(),
+      allowlist: allow,
+    },
+    fx: { sell: "USDt", buy: "cNGN", via: "Textile FX", minNotionalUsd: 1 },
+  };
+}
+
+$("#add-item").addEventListener("click", () => {
+  items.push({ name: "", unit: 0, qty: 1 }); render();
+  const rows = $$("#items .item"); rows[rows.length - 1].querySelector("input").focus();
 });
+$("#budget").addEventListener("input", persist);
+$("#expiry").addEventListener("change", persist);
+$$(".allow").forEach(c => c.addEventListener("change", persist));
+$("#reset").addEventListener("click", () => {
+  items = DEFAULTS.map(x => ({ ...x })); $("#budget").value = 200000; render();
+  $("#jobout").dataset.generated = "0";
+  $("#jobout").textContent = "Reset. Fill the run above, then generate the spec.";
+  $("#jobactions").hidden = true;
+});
+$("#generate").addEventListener("click", () => {
+  const spec = jobSpec();
+  const out = $("#jobout");
+  out.dataset.generated = "1";
+  out.innerHTML = `<pre>${JSON.stringify(spec, null, 2)}</pre>
+    <p class="hint">Run it: <code>npm run job -- ${JSON.stringify(spec.job.items[0].name)}</code>
+    — or hand this file to the agent in the repo's <code>scripts/</code>.</p>`;
+  $("#jobactions").hidden = false;
+  $("#copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(JSON.stringify(spec, null, 2));
+      $("#copy").textContent = "Copied"; setTimeout(() => $("#copy").textContent = "Copy JSON", 1400);
+    } catch { $("#copy").textContent = "Copy failed"; }
+  };
+  $("#download").onclick = () => {
+    const blob = new Blob([JSON.stringify(spec, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "job.json"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+});
+
+/* ---------- gate ---------- */
+const GATE = {
+  none: { status: 402, tier: "refused", body: { error: "payment_required", reason: "wholesale tier requires a verified agent owner", detail: "register this agent with Self Agent ID, then retry", retailPriceMultiplier: 1.18, accepts: [{ scheme: "exact", network: "eip155:42220", asset: "0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f", payTo: "0x65C5…872B" }] } },
+  expired: { status: 402, tier: "refused", body: { error: "payment_required", reason: "human proof expired", detail: "isVerifiedAgent() is true but isProofFresh is false — re-verify in the Self app", retailPriceMultiplier: 1.18 } },
+  fresh: { status: 200, tier: "wholesale", body: { tier: "wholesale", discount: "18%", note: "served because hasHumanProof && isProofFresh", quoteEndpoint: "/quote?agentId=10337" } },
+};
+function paintGate() {
+  const v = ($$('input[name=proof]').find(r => r.checked) || {}).value || "none";
+  const g = GATE[v];
+  $("#gateout").textContent = `HTTP ${g.status}\n` + JSON.stringify(g.body, null, 2);
+  const t = $("#tier");
+  t.textContent = g.tier === "wholesale" ? "unlocked" : "refused";
+  t.className = "statusline " + (g.tier === "wholesale" ? "ok" : "bad");
+}
+$$('input[name=proof]').forEach(r => r.addEventListener("change", paintGate));
+
+/* ---------- boot ---------- */
+render(); paintGate();
+loadIdentity().catch(err => {
+  $("#owner").textContent = "unavailable";
+  $("#owner").className = "v bad";
+  $("#read-at").textContent = "RPC read failed: " + err.message;
+});
+$("#refresh").addEventListener("click", () => loadIdentity().catch(err => $("#read-at").textContent = "RPC read failed: " + err.message));
+loadReputation().catch(() => { $("#clients").textContent = "unavailable"; $("#clients").className = "v bad"; });
+$("#refresh-rep").addEventListener("click", () => loadReputation().catch(() => {}));
 </script>
 </body>
 </html>
