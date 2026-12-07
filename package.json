@@ -1,0 +1,19 @@
+{
+  "name": "kobara-agent",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Kobara \u2014 a verified procurement agent that runs a small vendor's market run on Celo",
+  "scripts": {
+    "preflight": "node scripts/preflight.mjs",
+    "register": "node scripts/register-agent.mjs",
+    "feedback": "node scripts/feedback.mjs",
+    "verify": "node scripts/verify-tx.mjs",
+    "wallet": "node scripts/new-wallet.mjs"
+  },
+  "dependencies": {
+    "@celo/attribution-tags": "^0.7.0",
+    "dotenv": "^16.4.5",
+    "viem": "^2.58.0"
+  }
+}

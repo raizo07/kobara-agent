@@ -1,0 +1,24 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Kobara",
+  "description": "Kobara runs a small vendor's market run on Celo: it quotes suppliers over x402, converts USDt to cNGN, pays the winning supplier, and posts proof of delivery to ERC-8004 reputation. Wholesale prices are served only to agents whose owner holds a fresh Self proof-of-human.",
+  "image": "https://raw.githubusercontent.com/raizo07/kobara-agent/main/assets/logo.png",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://github.com/raizo07/kobara-agent"
+    },
+    {
+      "name": "A2A",
+      "endpoint": "https://raw.githubusercontent.com/raizo07/kobara-agent/main/agent-card.json",
+      "version": "0.3.0"
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "supportedTrust": [
+    "reputation",
+    "crypto-economic"
+  ],
+  "registrations": []
+}
