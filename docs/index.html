@@ -160,6 +160,18 @@
   </div>
 
   <div class="card" style="margin-top:14px">
+    <h3>Corridor rate · Textile FX</h3>
+    <div class="row"><span class="k">Rate</span><span class="v" id="rate">reading…</span></div>
+    <div class="row"><span class="k">USDt needed for this run</span><span class="v" id="usdt-needed">—</span></div>
+    <div class="row"><span class="k">cNGN to the supplier</span><span class="v" id="cngn-out">—</span></div>
+    <div class="row"><span class="k">Snapshot fetched</span><span class="v" id="rate-at">—</span></div>
+    <div class="actions"><button class="btn" id="refresh-rate">Refresh snapshot</button></div>
+    <p class="hint">The browser cannot call Textile's API directly (no CORS), so a scheduled GitHub Action
+      refreshes <code>rates/cngn.json</code> every 15 minutes from <code>/v2/rfq/preview</code>.
+      Past 30 minutes the row says <b>stale</b> rather than quietly pricing the run on an old number.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
     <h3>Job spec — what you hand the agent</h3>
     <div id="jobout" class="hint">Fill the run above, then generate the spec. Nothing is signed here: this page
       has no wallet access, which is why it can be public.</div>
@@ -348,6 +360,37 @@ async function loadReputation() {
   $("#feedback").className = "v " + (clients.length ? "ok" : "bad");
 }
 
+/* ---------- corridor rate ---------- */
+const RATE_URL = "https://raw.githubusercontent.com/raizo07/kobara-agent/main/rates/cngn.json";
+let RATE = null;
+async function loadRate() {
+  try {
+    const r = await fetch(RATE_URL + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    RATE = await r.json();
+    const el = $("#rate-at");
+    el.textContent = new Date(RATE.fetchedAt).toLocaleString() + " UTC";
+    el.className = "v";
+    paintRate();
+  } catch (e) {
+    $("#rate").textContent = "unavailable";
+    $("#rate").className = "v bad";
+    $("#rate-at").textContent = "snapshot read failed: " + e.message;
+  }
+}
+function paintRate() {
+  if (!RATE) return;
+  const ageMin = (Date.now() - new Date(RATE.fetchedAt).getTime()) / 60000;
+  const stale = ageMin > 30;
+  const rateEl = $("#rate");
+  rateEl.textContent = "₦" + RATE.rateNgnPerUsdt.toLocaleString("en-NG") + " / USDt" + (stale ? " · stale" : "");
+  rateEl.className = "v " + (stale ? "bad" : "ok");
+  const t = total();
+  $("#usdt-needed").textContent = t ? "$" + (t / RATE.rateNgnPerUsdt).toFixed(2) + " USDt" : "—";
+  $("#cngn-out").textContent = t ? "₦" + t.toLocaleString("en-NG") : "—";
+}
+$("#refresh-rate").addEventListener("click", () => loadRate());
+
 /* ---------- job builder ---------- */
 const DEFAULTS = [
   { name: "Indomie carton", unit: 18500, qty: 5 },
@@ -400,6 +443,7 @@ function persist() {
     b.textContent = "within the cap · " + naira(cap - t) + " unused";
   }
   $("#generate").disabled = t === 0 || t > cap;
+  if (typeof paintRate === "function") paintRate();
   const g = $("#jobout");
   if (g.dataset.generated === "1") g.textContent = "Run changed — regenerate the spec.";
 }
@@ -420,7 +464,10 @@ function jobSpec() {
       expiresAt: new Date(Date.now() + hours * 3600e3).toISOString(),
       allowlist: allow,
     },
-    fx: { sell: "USDt", buy: "cNGN", via: "Textile FX", minNotionalUsd: 1 },
+    fx: {
+      sell: "USDt", buy: "cNGN", via: "Textile FX", minNotionalUsd: 1,
+      quote: RATE ? { rateNgnPerUsdt: RATE.rateNgnPerUsdt, fetchedAt: RATE.fetchedAt, source: RATE.source } : null,
+    },
   };
 }
 
@@ -475,7 +522,7 @@ function paintGate() {
 $$('input[name=proof]').forEach(r => r.addEventListener("change", paintGate));
 
 /* ---------- boot ---------- */
-render(); paintGate();
+render(); paintGate(); loadRate();
 loadIdentity().catch(err => {
   $("#owner").textContent = "unavailable";
   $("#owner").className = "v bad";
