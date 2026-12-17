@@ -2,10 +2,10 @@
   "source": "textile-fx:preview",
   "pair": "USDt/cNGN",
   "network": "eip155:42220",
-  "fetchedAt": "2026-12-16T22:39:56.973Z",
+  "fetchedAt": "2026-12-17T02:51:20.981Z",
   "sellAmount": 1,
-  "buyAmount": 1507.388427,
-  "rateNgnPerUsdt": 1507.3884,
+  "buyAmount": 1507.597542,
+  "rateNgnPerUsdt": 1507.5975,
   "feeAmount": "199",
-  "availableSellAmountUsdt": 319872.997092
+  "availableSellAmountUsdt": 319828.076708
 }
